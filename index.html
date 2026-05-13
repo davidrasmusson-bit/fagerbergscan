@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fagerberg — Transformation Scan · Raincode</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #4075c1;
+  --blue2: #1e3a6e;
+  --bdim: rgba(64,117,193,0.09);
+  --amb: #c97a00;
+  --red: #c41a1a;
+  --grn: #1a7a3a;
+  --gl: #16a34a;
+  --bg: #fff;
+  --s1: #f7f8fa;
+  --s2: #f0f2f6;
+  --tx: #0d0d14;
+  --t2: #2d3748;
+  --t3: #5a6a82;
+  --br: #e2e6ef;
+  --b2: #c8d0df;
+  --sh: 0 1px 3px rgba(14,20,45,.08),0 4px 16px rgba(14,20,45,.05);
+  --ez: cubic-bezier(.4,0,.2,1);
+  /* aliases for existing markup */
+  --white: #fff;
+  --off-white: #f0f2f6;
+  --bg-light: #f7f8fa;
+  --black: #0d0d14;
+  --gray-dark: #2d3748;
+  --gray-mid: #5a6a82;
+  --gray-light: #c8d0df;
+  --gray-line: #e2e6ef;
+  --blue-light: rgba(64,117,193,0.09);
+  --red-light: rgba(196,26,26,0.07);
+  --amber-light: rgba(201,122,0,0.08);
+  --green-light: rgba(22,163,74,0.08);
+  --green: #16a34a;
+  --amber: #c97a00;
+  --r: 12px;
+  --r-sm: 8px;
+  --max: 1040px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:#0d0d14;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;
+  padding:0 20px;height:48px;
+}
+.nav-logo{
+  font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-right:18px;flex-shrink:0;
+  display:flex;align-items:center;gap:7px;
+}
+.nav-logo::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.nav-logo span{color:rgba(255,255,255,.25)}
+.nav-tabs{display:flex;gap:2px;overflow-x:auto;flex:1}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{
+  color:rgba(255,255,255,.4);font-size:11.5px;font-weight:500;
+  padding:6px 13px;border-radius:6px;
+  display:flex;align-items:center;
+  cursor:pointer;border:none;background:none;
+  font-family:'DM Sans',sans-serif;
+  white-space:nowrap;transition:all .2s;flex-shrink:0;
+  height:auto;border-bottom:none;
+}
+.nav-tab:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
+.nav-tab.active{color:#fff;background:rgba(255,255,255,.12);font-weight:500}
+
+/* ─── HERO ─── */
+.hero{padding:48px 52px 44px;border-bottom:1px solid var(--br);max-width:var(--max);margin:0 auto}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--blue);flex-shrink:0}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.8vw,48px);line-height:1.05;letter-spacing:-.02em;color:var(--tx);max-width:820px;margin-bottom:16px}
+.hero-title strong{font-style:italic;color:var(--blue);font-weight:400}
+.hero-title em{font-style:italic;color:var(--blue)}
+.hero-body{font-size:13.5px;color:var(--t3);max-width:540px;margin-bottom:40px;line-height:1.7}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;max-width:700px;box-shadow:var(--sh)}
+.hero-stat{padding:18px 20px;border-right:1px solid var(--br);background:var(--s1)}
+.hero-stat:last-child{border-right:none}
+.hero-stat-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--tx);line-height:1;margin-bottom:4px}
+.hero-stat-val strong{color:var(--blue);font-style:italic}
+.hero-stat-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em}
+
+/* ─── SECTIONS ─── */
+.section{display:none !important;max-width:var(--max);margin:0 auto;padding:36px 52px 72px}
+.section.active{display:block !important}
+.section.active[data-display="flex"]{display:flex !important;align-items:center;min-height:calc(100vh - 50px);padding:0 52px}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.sec-eyebrow::before{content:'';width:28px;height:2px;background:var(--blue);flex-shrink:0}
+.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(22px,2.8vw,34px);letter-spacing:-.02em;color:var(--tx);margin-bottom:10px;line-height:1.06}
+.sec-title strong{color:var(--blue);font-style:italic;font-weight:400}
+.sec-body{font-size:13.5px;color:var(--t2);max-width:600px;line-height:1.7;margin-bottom:32px}
+.divider{height:1px;background:var(--br);margin:24px 0}
+
+/* ─── CARDS ─── */
+.card{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.card-white{background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.card-dark{background:var(--tx);border-radius:var(--r);padding:20px 22px}
+.card-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+
+/* ─── STAT STRIP ─── */
+.stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--br);border-radius:var(--r);overflow:hidden;margin-bottom:20px;box-shadow:var(--sh)}
+.stat-cell{padding:18px 20px;border-right:1px solid var(--br);background:var(--bg);position:relative;overflow:hidden}
+.stat-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-cell:last-child{border-right:none}
+.stat-val{font-family:'DM Serif Display',serif;font-size:36px;line-height:1;margin-bottom:4px;color:var(--tx)}
+.stat-val strong{font-weight:400;font-style:italic}
+.stat-val.red{color:var(--red)}.stat-val.red strong{color:var(--red)}
+.stat-val.blue{color:var(--blue)}.stat-val.blue strong{color:var(--blue)}
+.stat-val.green{color:var(--gl)}.stat-val.green strong{color:var(--gl)}
+.stat-label{font-size:11px;color:var(--t3)}
+.stat-note{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:4px}
+
+/* ─── BADGES ─── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:4px;letter-spacing:.02em}
+.b-r{background:rgba(196,26,26,.09);color:var(--red);border:1px solid rgba(196,26,26,.15)}
+.b-a{background:rgba(201,122,0,.08);color:var(--amb);border:1px solid rgba(201,122,0,.18)}
+.b-b{background:var(--bdim);color:var(--blue);border:1px solid rgba(64,117,193,.2)}
+.b-g{background:rgba(22,163,74,.08);color:var(--gl);border:1px solid rgba(22,163,74,.2)}
+.b-n{background:var(--s1);color:var(--t3);border:1px solid var(--br)}
+
+/* ─── BARS ─── */
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar-lbl{min-width:155px;font-size:11px;color:var(--t2);flex-shrink:0}
+.bar-lbl.sm{min-width:125px}
+.bar-track{flex:1;height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.2s var(--ez)}
+.bar-val{min-width:44px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t2)}
+
+/* ─── GRIDS ─── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;margin-bottom:20px;box-shadow:var(--sh)}
+.g4-cell{padding:18px 20px;border-right:1px solid var(--br);background:var(--bg)}
+.g4-cell:last-child{border-right:none}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}.hero-stats,.g4-strip{grid-template-columns:1fr 1fr}.hero-title{font-size:28px}.sec-title{font-size:22px}}
+
+/* ─── INSIGHT ─── */
+.insight{border-left:3px solid var(--blue);padding:12px 16px;background:var(--bdim);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:12.5px;color:var(--t2);line-height:1.65;margin:14px 0}
+.insight strong{color:var(--blue)}
+
+/* ─── SECTION COUNTER ─── */
+.sec-counter{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--b2);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+
+/* ─── FINDINGS ─── */
+.finding{display:flex;gap:20px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--gray-line)}
+.finding:last-child{border-bottom:none}
+.finding-n{font-size:32px;font-weight:300;color:var(--blue);min-width:44px;line-height:1;letter-spacing:-.02em}
+.finding-title{font-size:13px;font-weight:600;color:var(--black);margin-bottom:5px}
+.finding-body{font-size:12.5px;color:var(--gray-mid);line-height:1.65}
+
+/* ─── PROBLEMS ─── */
+.prob{background:var(--white);border:1px solid var(--gray-line);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:border-color .15s}
+.prob:hover{border-color:var(--black)}
+.prob-top{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;padding:18px 20px;cursor:pointer}
+.prob-n{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--b2);line-height:1;padding-top:3px}
+.prob-title{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px;line-height:1.4}
+.prob-sub{font-size:11px;color:var(--t3);margin-bottom:7px}
+.prob-tags{display:flex;gap:4px;flex-wrap:wrap}
+.prob-r{text-align:right;flex-shrink:0}
+.prob-hrs{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;color:var(--tx);line-height:1}
+.prob-hrs strong{color:var(--blue)}
+.prob-hrs-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.prob-chev{color:var(--b2);transition:transform .2s;display:block;margin-top:5px;font-size:13px;text-align:right}
+.prob-chev.open{transform:rotate(180deg)}
+.prob-body{display:none;border-top:1px solid var(--br);padding:20px 20px 20px 78px;background:var(--s1)}
+.prob-body.open{display:block}
+.prob-sec{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;margin-top:14px}
+.prob-sec:first-child{margin-top:0}
+.prob-text{font-size:12.5px;color:var(--t2);line-height:1.65;margin-bottom:6px}
+.sol-box{background:var(--tx);border-radius:var(--r-sm);padding:16px 18px;margin-top:6px;border-left:3px solid var(--blue)}
+.sol-title{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:5px}
+.sol-text{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65}
+.wand-box{border-left:3px solid var(--blue);background:var(--bdim);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;margin-top:10px;font-size:11.5px;color:var(--t3);font-style:italic}
+.dtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.dtag{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;background:var(--s2);color:var(--t3);border-radius:4px;border:1px solid var(--br)}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.money-cell{background:var(--bg);border:1px solid var(--br);border-radius:var(--r-sm);padding:10px 12px;text-align:center;box-shadow:var(--sh)}
+.money-val{font-family:'DM Serif Display',serif;font-size:22px;color:var(--blue);font-weight:400}
+.money-val strong{color:var(--blue)}
+.money-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ─── CATEGORY HEADERS ─── */
+.cat-hdr{border-top:1px solid var(--br);padding-top:24px;margin:28px 0 14px}
+.cat-hdr:first-child{border-top:none;margin-top:0;padding-top:0}
+.cat-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.cat-name{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;color:var(--tx);margin-bottom:4px}
+.cat-desc{font-size:12px;color:var(--t3)}
+
+/* ─── CONNECTIONS ─── */
+.conn{background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:20px 22px;margin-bottom:10px;box-shadow:var(--sh)}
+.conn-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.conn-title{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;color:var(--tx);margin-bottom:8px;line-height:1.2}
+.conn-body{font-size:12.5px;color:var(--t2);line-height:1.7}
+.conn-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+
+/* ─── FLOW ─── */
+.flow{display:flex;align-items:flex-start;flex-wrap:wrap;gap:0;margin:14px 0}
+.flow-step{background:var(--s1);border:1px solid var(--br);border-radius:var(--r-sm);padding:8px 12px;font-size:11px;color:var(--t2);flex-shrink:0}
+.flow-step.red{background:rgba(196,26,26,.07);border-color:rgba(196,26,26,.18);color:var(--red)}
+.flow-time{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--red);margin-top:2px;font-weight:500}
+.flow-arrow{color:var(--br);padding:8px 6px;font-size:14px;flex-shrink:0}
+
+/* ─── MATRIX ─── */
+.matrix{width:100%;border-collapse:collapse;font-size:11px}
+.matrix th,.matrix td{border:1px solid var(--br);padding:8px 10px;text-align:center}
+.matrix th{background:var(--tx);color:#fff;font-weight:700;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.matrix td.lbl{text-align:left;color:var(--t2);background:var(--s1);font-weight:600;font-size:11px}
+.cgood{background:rgba(22,163,74,.08);color:var(--gl);font-weight:700;font-size:14px}
+.cbad{background:rgba(196,26,26,.07);color:var(--red);font-weight:700;font-size:14px}
+.cok{background:var(--bdim);color:var(--blue);font-weight:700;font-size:14px}
+
+/* ─── INNOVATION ─── */
+.innov{background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--blue);border-radius:var(--r);padding:20px 22px;margin-bottom:10px;box-shadow:var(--sh)}
+.innov-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.innov-title{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;color:var(--tx);margin-bottom:8px;line-height:1.2}
+.innov-body{font-size:12.5px;color:var(--t2);line-height:1.7}
+.innov-dept{font-family:'JetBrains Mono',monospace;display:inline-block;font-size:9px;font-weight:500;color:var(--blue);background:var(--bdim);border:1px solid rgba(64,117,193,.2);border-radius:4px;padding:2px 10px;margin-top:10px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ─── TOTAL STRIP ─── */
+.total-strip{background:var(--tx);border-radius:var(--r);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;margin-bottom:24px;box-shadow:0 4px 24px rgba(14,20,45,.15)}
+.total-cell{padding:20px 22px;border-right:1px solid rgba(255,255,255,.08)}
+.total-cell:last-child{border-right:none}
+.total-val{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:#fff;line-height:1;margin-bottom:4px}
+.total-val strong{color:#7da8e0;font-style:italic}
+.total-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.06em;text-transform:uppercase}
+
+/* ─── VOTE ─── */
+.budget-bar{background:var(--tx);border-radius:var(--r);padding:16px 24px;display:flex;align-items:center;gap:24px;margin-bottom:20px;box-shadow:0 4px 24px rgba(14,20,45,.15)}
+.bdg-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2px}
+.bdg-val{font-family:'DM Serif Display',serif;font-size:28px;font-weight:400;color:#fff}
+.bdg-val strong{color:var(--blue)}
+.bdg-track{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.bdg-fill{height:100%;border-radius:2px;background:var(--blue);transition:width .3s}
+.vote-card{background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:14px 18px;margin-bottom:8px;display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.vote-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(64,117,193,.12)}
+.vote-n{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;color:var(--b2)}
+.vote-title{font-size:13px;font-weight:700;color:var(--tx)}
+.vote-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.vote-wrap{text-align:center}
+.vote-input{width:58px;height:36px;background:var(--s1);border:1px solid var(--br);border-radius:var(--r-sm);font-size:16px;font-weight:700;color:var(--blue);text-align:center;font-family:'DM Sans',sans-serif;transition:border-color .15s}
+.vote-input:focus{outline:none;border-color:var(--blue);background:var(--bdim)}
+.vote-input-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+.vote-cat-hdr{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--br)}
+.vote-cat-hdr:first-child{border-top:none;margin-top:0;padding-top:0}
+
+/* ─── RESULTS ─── */
+.result-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--br)}
+.result-row:last-child{border-bottom:none}
+.result-n{font-family:'DM Serif Display',serif;font-size:24px;font-weight:400;color:var(--blue);min-width:40px}
+.result-title{font-size:13px;font-weight:700;color:var(--tx);flex:1}
+.result-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.result-pts{font-family:'DM Serif Display',serif;font-size:24px;font-weight:400;color:var(--blue);min-width:44px;text-align:right}
+.result-pts strong{color:var(--blue)}
+.result-bar-track{width:80px;height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:2px;background:var(--blue)}
+
+/* ─── FINDINGS ─── */
+.finding{display:flex;gap:20px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--br)}
+.finding:last-child{border-bottom:none}
+.finding-n{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;color:var(--blue);min-width:44px;line-height:1}
+.finding-title{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:5px}
+.finding-body{font-size:12.5px;color:var(--t2);line-height:1.65}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--s1)}
+::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.au{opacity:0;animation:fadeUp .55s var(--ez) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+
+/* ─── PARADOX VISUAL (Activity Data hero) ─── */
+.paradox{background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:32px 36px;margin-bottom:20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.paradox-grid{position:absolute;inset:0;background-image:linear-gradient(var(--br) 1px,transparent 1px),linear-gradient(90deg,var(--br) 1px,transparent 1px);background-size:44px 44px;opacity:.35;pointer-events:none}
+.paradox-content{position:relative;z-index:1}
+.paradox-q{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:10px}
+.paradox-title{font-family:'DM Serif Display',serif;font-size:clamp(20px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;color:var(--tx);margin-bottom:24px;max-width:740px}
+.paradox-title em{color:var(--blue);font-style:italic}
+.paradox-bars{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.pbar{display:grid;grid-template-columns:170px 1fr 90px;gap:14px;align-items:center}
+.pbar-lbl{font-size:12px;color:var(--t2);font-weight:500}
+.pbar-lbl .pbar-sub{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;font-weight:400}
+.pbar-track{height:32px;background:var(--s2);border-radius:6px;overflow:hidden;position:relative}
+.pbar-fill{height:100%;display:flex;align-items:center;padding-left:12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#fff;border-radius:6px;transition:width 1.4s var(--ez)}
+.pbar-fill.split{background:linear-gradient(to right,var(--amb) 0%,var(--amb) 80%,rgba(201,122,0,.5) 80%,rgba(201,122,0,.5) 100%)}
+.pbar-val{font-family:'DM Serif Display',serif;font-size:24px;color:var(--tx);text-align:right}
+.pbar-val.red{color:var(--red)}.pbar-val.amb{color:var(--amb)}.pbar-val.tx{color:var(--tx)}
+.paradox-takeaway{padding-top:20px;border-top:1px solid var(--br);margin-top:8px;display:flex;gap:14px;align-items:flex-start}
+.paradox-takeaway-num{font-family:'DM Serif Display',serif;font-size:48px;line-height:.9;color:var(--red);font-style:italic}
+.paradox-takeaway-text{font-size:13px;color:var(--t2);line-height:1.6;flex:1}
+.paradox-takeaway-text strong{color:var(--tx)}
+
+/* ─── BIG QUOTE/STAT (Patterns hero) ─── */
+.big-q{background:var(--tx);border-radius:var(--r);padding:36px 40px;margin-bottom:20px;box-shadow:0 8px 32px rgba(14,20,45,.12);position:relative;overflow:hidden}
+.big-q::before{content:'"';position:absolute;top:-20px;left:24px;font-family:'DM Serif Display',serif;font-size:160px;color:rgba(64,117,193,.18);line-height:1;font-style:italic}
+.big-q-q{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin-bottom:14px;position:relative;z-index:1}
+.big-q-text{font-family:'DM Serif Display',serif;font-size:clamp(22px,2.6vw,30px);line-height:1.25;color:#fff;font-style:italic;margin-bottom:14px;position:relative;z-index:1;max-width:780px}
+.big-q-text em{color:var(--blue);font-style:italic;not-italic}
+.big-q-attr{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;position:relative;z-index:1}
+
+/* ─── PDF LOOP ILLUSTRATION ─── */
+.loop-ill{background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:28px;margin-bottom:14px;box-shadow:var(--sh)}
+.loop-ill-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);margin-bottom:6px;line-height:1.2}
+.loop-ill-title em{color:var(--blue);font-style:italic}
+.loop-ill-sub{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2);margin-bottom:24px}
+.loop-stage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.loop-actor{background:var(--s1);border:1px solid var(--br);border-radius:var(--r-sm);padding:16px 18px;position:relative}
+.loop-actor::after{content:'PDF';position:absolute;top:-8px;right:14px;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.04em}
+.loop-actor-dept{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:6px;font-weight:600}
+.loop-actor-role{font-size:12.5px;color:var(--tx);font-weight:600;margin-bottom:8px;line-height:1.3}
+.loop-actor-task{font-size:11.5px;color:var(--t2);line-height:1.55}
+.loop-arrow-down{display:flex;align-items:center;justify-content:center;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--b2);letter-spacing:.06em}
+.loop-arrow-down::before,.loop-arrow-down::after{content:'';flex:1;height:1px;background:var(--br);margin:0 12px}
+.loop-bc{background:var(--tx);color:#fff;border-radius:var(--r-sm);padding:14px 18px;text-align:center}
+.loop-bc-label{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:4px}
+.loop-bc-text{font-size:13px;line-height:1.5}
+.loop-bc-text strong{color:var(--blue)}
+.loop-takeaway{margin-top:18px;padding-top:18px;border-top:1px solid var(--br);font-size:12.5px;color:var(--t2);line-height:1.6}
+.loop-takeaway strong{color:var(--red)}
+
+/* ─── PATTERN STRIP (compact secondary patterns) ─── */
+.pattern-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pattern-mini{background:var(--bg);border:1px solid var(--br);border-radius:var(--r-sm);padding:16px 18px;box-shadow:var(--sh)}
+.pattern-mini-num{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}
+.pattern-mini-title{font-family:'DM Serif Display',serif;font-size:15px;color:var(--tx);line-height:1.25;margin-bottom:6px}
+.pattern-mini-text{font-size:11.5px;color:var(--t2);line-height:1.55}
+.pattern-mini-text strong{color:var(--tx);font-weight:600}
+
+/* ─── BROKEN CONNECTIONS (Why it matters) ─── */
+.bc-card{display:grid;grid-template-columns:36px 1fr auto;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--red);border-radius:var(--r);padding:18px 22px;margin-bottom:8px;box-shadow:var(--sh);transition:border-color .2s}
+.bc-card:hover{border-color:var(--red);border-left-color:var(--red)}
+.bc-card.amb{border-left-color:var(--amb)}.bc-card.amb:hover{border-color:var(--amb)}
+.bc-card.blue{border-left-color:var(--blue)}.bc-card.blue:hover{border-color:var(--blue)}
+.bc-rank{font-family:'DM Serif Display',serif;font-size:24px;color:var(--b2);line-height:1}
+.bc-text{font-size:13px;color:var(--tx);line-height:1.5;font-weight:500}
+.bc-text .bc-detail{display:block;font-weight:400;font-size:11.5px;color:var(--t3);margin-top:3px;line-height:1.5}
+.bc-cost{text-align:right;flex-shrink:0}
+.bc-cost-val{font-family:'DM Serif Display',serif;font-size:22px;color:var(--red);line-height:1;font-style:italic}
+.bc-cost-val.amb{color:var(--amb)}.bc-cost-val.blue{color:var(--blue)}
+.bc-cost-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* ─── WAREHOUSE BLIND SPOT ─── */
+.blind-spot{background:linear-gradient(135deg,rgba(196,26,26,.04),rgba(196,26,26,.01));border:1px solid rgba(196,26,26,.2);border-radius:var(--r);padding:24px 28px;margin-bottom:14px}
+.blind-spot-tag{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);margin-bottom:10px;font-weight:700}
+.blind-spot-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--tx);line-height:1.2;margin-bottom:14px}
+.blind-spot-title em{color:var(--red);font-style:italic}
+.blind-spot-body{font-size:13px;color:var(--t2);line-height:1.65;max-width:760px}
+
+/* ─── REVENUE CHAIN visual ─── */
+.chain{background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:24px 28px;margin-bottom:14px;box-shadow:var(--sh);overflow:hidden}
+.chain-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);margin-bottom:6px;line-height:1.2}
+.chain-title em{color:var(--blue);font-style:italic}
+.chain-sub{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2);margin-bottom:20px}
+.chain-flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-bottom:16px}
+.chain-link{flex:1;min-width:130px;background:var(--s1);border:1px solid var(--br);border-radius:var(--r-sm);padding:12px 14px;position:relative}
+.chain-link-dept{font-family:'JetBrains Mono',monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:4px;font-weight:600}
+.chain-link-text{font-size:11px;color:var(--t2);line-height:1.5}
+.chain-arrow-h{padding:0 8px;color:var(--b2);font-size:14px;flex-shrink:0;align-self:center}
+.chain-impact{padding-top:14px;border-top:1px dashed var(--br);font-size:13px;color:var(--tx);line-height:1.6;font-weight:500}
+.chain-impact em{color:var(--red);font-style:italic;font-family:'DM Serif Display',serif;font-size:18px;font-weight:400}
+
+/* ─── COST AT-A-GLANCE STRIP ─── */
+.cost-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.cost-card{background:var(--tx);border-radius:var(--r);padding:24px 26px;color:#fff;position:relative;overflow:hidden}
+.cost-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red)}
+.cost-card.amb::before{background:var(--amb)}.cost-card.blue::before{background:var(--blue)}
+.cost-card-tag{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:10px;font-weight:600}
+.cost-card-num{font-family:'DM Serif Display',serif;font-size:42px;line-height:1;color:#fff;margin-bottom:6px}
+.cost-card-num em{color:var(--red);font-style:italic}
+.cost-card-num.amb em{color:var(--amb)}.cost-card-num.blue em{color:var(--blue)}
+.cost-card-text{font-size:12px;color:rgba(255,255,255,.65);line-height:1.55}
+.cost-card-text strong{color:#fff}</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Raincode <span>× Fagerberg</span></div>
+  <div class="nav-tabs">
+    <a class="nav-tab active" onclick="nav('cover',this)">Cover</a>
+    <a class="nav-tab" onclick="nav('agenda',this)">Agenda</a>
+    <a class="nav-tab" onclick="nav('overview',this)">Findings & diagnostic</a>
+    <a class="nav-tab" onclick="nav('depts',this)">Department view</a>
+    <a class="nav-tab" onclick="nav('problems',this)">Problems & solutions</a>
+    <a class="nav-tab" onclick="nav('innovation',this)">Innovation AI</a>
+    <a class="nav-tab" onclick="nav('vote',this)">Prioritise</a>
+  </div>
+</nav>
+<div id="progress-bar" style="position:sticky;top:48px;height:2px;background:#e2e6ef;z-index:99"><div id="progress-fill" style="height:100%;background:#4075c1;width:14.3%;transition:width .4s"></div></div>
+
+<!-- ════════ COVER ════════ -->
+<section id="s-cover" class="section active" data-display="flex">
+  <div style="width:100%">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:480px;background:var(--bg);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)">
+      <!-- LEFT -->
+      <div style="padding:64px 56px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--br)">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:52px">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--blue)"></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--b2)">Raincode × Fagerberg</span>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin-bottom:14px">Pre-analysis discussion</div>
+          <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.02em;color:var(--tx);margin-bottom:20px">Transformation<br>Scan <em style="color:var(--blue)">Results</em></h1>
+          <p style="font-size:13.5px;color:var(--t3);line-height:1.7;max-width:360px">A 10-week analysis across all departments, every team level, and every system in use at Fagerberg — from raw activity data to concrete recommendations.</p>
+        </div>
+        <div style="border:1px solid var(--br);border-radius:var(--r-sm);overflow:hidden">
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--br)"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2)">Client</span><span style="font-size:12px;font-weight:600;color:var(--t2)">Fagerberg A/S</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--br)"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2)">Delivered by</span><span style="font-size:12px;font-weight:600;color:var(--t2)">Raincode</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--br)"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2)">Period</span><span style="font-size:12px;font-weight:600;color:var(--t2)">March – May 2026</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 14px"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2)">Recoverable / year</span><span style="font-family:'DM Serif Display',serif;font-size:18px;font-style:italic;color:var(--blue)">3.2M DKK</span></div>
+        </div>
+      </div>
+      <!-- RIGHT -->
+      <div style="background:var(--s1);padding:64px 48px;display:flex;flex-direction:column;gap:16px;justify-content:center;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background-image:linear-gradient(var(--br) 1px,transparent 1px),linear-gradient(90deg,var(--br) 1px,transparent 1px);background-size:44px 44px;opacity:.4;pointer-events:none"></div>
+        <div style="position:relative;z-index:1;background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--blue);border-radius:var(--r-sm);padding:20px 22px;box-shadow:var(--sh)">
+          <div style="font-family:'DM Serif Display',serif;font-size:44px;line-height:1;color:var(--blue);margin-bottom:4px;font-style:italic">~195h</div>
+          <div style="font-size:12px;color:var(--t3);line-height:1.4">recoverable hours per week — across 19 identified problems</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:5px;text-transform:uppercase;letter-spacing:.06em">Operational time recovered</div>
+        </div>
+        <div style="position:relative;z-index:1;background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--red);border-radius:var(--r-sm);padding:20px 22px;box-shadow:var(--sh)">
+          <div style="font-family:'DM Serif Display',serif;font-size:44px;line-height:1;color:var(--red);margin-bottom:4px;font-style:italic">19 + 9</div>
+          <div style="font-size:12px;color:var(--t3);line-height:1.4">operational problems found + innovation AI opportunities identified</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:5px;text-transform:uppercase;letter-spacing:.06em">Full transformation scan scope</div>
+        </div>
+        <div style="position:relative;z-index:1;background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--gl);border-radius:var(--r-sm);padding:20px 22px;box-shadow:var(--sh)">
+          <div style="font-family:'DM Serif Display',serif;font-size:44px;line-height:1;color:var(--gl);margin-bottom:4px;font-style:italic">4.5/5</div>
+          <div style="font-size:12px;color:var(--t3);line-height:1.4">team readiness for change — only 1 skeptic in 20 respondents</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);margin-top:5px;text-transform:uppercase;letter-spacing:.06em">AI readiness · questionnaire data</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--b2);text-align:center;margin-top:16px;text-transform:uppercase;letter-spacing:.1em">Confidential · Raincode 2026</div>
+  </div>
+</section>
+
+<!-- ════════ AGENDA ════════ -->
+<section id="s-agenda" class="section">
+  <div class="sec-eyebrow">Today's session</div>
+  <h2 class="sec-title">What we are <strong>covering today</strong></h2>
+  <p class="sec-body">This is the output of a 10-week engagement. Today's goal is alignment — not to cover everything, but to agree on what matters most and define the next step.</p>
+
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)">
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--blue);line-height:1;text-align:center;padding-top:2px;font-style:italic">1</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px">Findings & diagnostic</div>
+        <div style="font-size:12px;color:var(--t3);line-height:1.55">The headline numbers, the 6× email paradox, the five things the data shows clearly, the PDF loop across three departments, six cross-cutting patterns, and the key broken connections.</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)">
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--blue);line-height:1;text-align:center;padding-top:2px;font-style:italic">2</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px">Problems & solutions</div>
+        <div style="font-size:12px;color:var(--t3);line-height:1.55">All 19 operational problems with the hours lost, the cost per year, and a concrete solution for each one. Split into three categories: fix the foundation, connect the company, and warehouse.</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;background:var(--bg);border:1px solid var(--br);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)">
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--blue);line-height:1;text-align:center;padding-top:2px;font-style:italic">3</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px">Innovation AI</div>
+        <div style="font-size:12px;color:var(--t3);line-height:1.55">Nine opportunities that go beyond fixing what is broken — things Fagerberg does not do at all today that become possible once the foundation is in place.</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;background:var(--blue);border-radius:var(--r);padding:18px 20px">
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:rgba(255,255,255,.6);line-height:1;text-align:center;padding-top:2px;font-style:italic">4</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:3px">Prioritise together</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.55">Score each solution from 0 to 10. See the ranked output in real time. Walk out of this meeting with a shared view of where to start.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FINDINGS & DIAGNOSTIC ════════ -->
+<section id="s-overview" class="section">
+  <div class="sec-eyebrow">01 — Findings & diagnostic</div>
+  <h2 class="sec-title">What the data <strong>shows</strong></h2>
+  <p class="sec-body">Nine interviews. Twenty-one questionnaires. Sixteen days of activity tracking. Here is what all three sources agreed on — and what they show that no single department could see on its own.</p>
+
+
+  <!-- TOP STATS -->
+  <!-- TOP STATS -->
+  <div class="stat-strip" style="margin-bottom:20px">
+    <div class="stat-cell" style="border-top:3px solid var(--red)"><div class="stat-val red"><strong>~195h</strong></div><div class="stat-label">Recoverable hours per week</div><div class="stat-note">Across 19 identified problems</div></div>
+    <div class="stat-cell" style="border-top:3px solid var(--amb)"><div class="stat-val"><strong>~5.9 FTE</strong></div><div class="stat-label">Equivalent capacity freed</div><div class="stat-note">At 1,750h/year per person</div></div>
+    <div class="stat-cell" style="border-top:3px solid var(--blue)"><div class="stat-val"><strong>3.2M DKK</strong></div><div class="stat-label">Recoverable cost per year</div><div class="stat-note">At 550K DKK loaded/FTE</div></div>
+    <div class="stat-cell" style="border-top:3px solid var(--gl)"><div class="stat-val green"><strong>4.5/5</strong></div><div class="stat-label">Team openness to change</div><div class="stat-note">Only 1 genuine skeptic in 21</div></div>
+  </div>
+
+  <!-- INTEGRATION + AI READINESS -->
+  <div class="g2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-label">System integration score by department (1–5)</div>
+      <div style="font-size:12px;color:var(--t3);margin-bottom:14px;line-height:1.5">How well teams feel their systems connect and support their work. <strong style="color:var(--red)">2.0 average</strong> — 6 individuals scored the absolute floor.</div>
+      <div class="bar-row"><span class="bar-lbl sm">Marketing</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--red)"></div></div><span class="bar-val">1.0</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Indkøb</span><div class="bar-track"><div class="bar-fill" style="width:34%;background:var(--red)"></div></div><span class="bar-val">1.7</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Salg DK</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--amb)"></div></div><span class="bar-val">2.0</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Service</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--amb)"></div></div><span class="bar-val">2.0</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Ledelse</span><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--amb)"></div></div><span class="bar-val">2.3</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Økonomi</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--blue)"></div></div><span class="bar-val">2.5</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Lager</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--blue)"></div></div><span class="bar-val">3.0</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Teknik</span><div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--blue)"></div></div><span class="bar-val">2.7</span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">AI readiness — familiarity vs openness to change (1–5)</div>
+      <div style="font-size:12px;color:var(--t3);margin-bottom:14px;line-height:1.5">The gap between these two numbers is the opportunity. High openness + low familiarity = a team that <strong style="color:var(--tx)">wants this and just needs to learn it.</strong></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2);margin-bottom:10px">AI Familiarity</div>
+      <div class="bar-row"><span class="bar-lbl sm">Lager</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--red)"></div></div><span class="bar-val">1.0</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Teknik</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--red)"></div></div><span class="bar-val">2.0</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Indkøb</span><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--amb)"></div></div><span class="bar-val">2.3</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Salg DK</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--amb)"></div></div><span class="bar-val">2.5</span></div>
+      <div class="bar-row"><span class="bar-lbl sm">Marketing</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gl)"></div></div><span class="bar-val">4.0</span></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2);margin:12px 0 10px">Openness to change — avg across all teams</div>
+      <div class="bar-row"><span class="bar-lbl sm">All departments</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gl)"></div></div><span class="bar-val">4.5</span></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--b2);margin:10px 0 6px">Lager · openness to change</div>
+      <div class="bar-row"><span class="bar-lbl sm">Allan Frederiksen</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--gl)"></div></div><span class="bar-val">5.0</span></div>
+      <div class="insight" style="margin-top:10px"><strong>Key insight:</strong> The departments with the most to gain from automation have the lowest AI familiarity. Lager scores 1.0 on familiarity and 5.0 on openness — the widest gap in the company. This is a training challenge — not a resistance problem.</div>
+    </div>
+  </div>
+
+  <!-- COMBINED REACTIVE WORK CHART -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-label">Reactive vs proactive work — by department</div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.6;margin-bottom:18px;max-width:680px">Each bar shows <span style="font-weight:600;color:var(--red)">admin burden</span> + <span style="font-weight:600;color:var(--amb)">firefighting</span> stacked. Everything left of the line is time spent reacting — not doing the job the department exists to do.</div>
+
+    <!-- Dept rows -->
+    <div style="display:flex;flex-direction:column;gap:10px">
+
+      <!-- Indkøb -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Indkøb</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:37%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">37%</div>
+          <div style="width:31%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">31%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--red);font-style:italic;text-align:right">68%</span>
+      </div>
+
+      <!-- Lager -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Lager</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:35%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">35%</div>
+          <div style="width:25%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">25%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--red);font-style:italic;text-align:right">60%</span>
+      </div>
+
+      <!-- Teknik -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Teknik</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:19%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">19%</div>
+          <div style="width:37%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">37%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--red);font-style:italic;text-align:right">56%</span>
+      </div>
+
+      <!-- Salg DK -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Salg DK</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:28%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">28%</div>
+          <div style="width:28%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">28%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--amb);font-style:italic;text-align:right">56%</span>
+      </div>
+
+      <!-- Service -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Service</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:28%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">28%</div>
+          <div style="width:18%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">18%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--amb);font-style:italic;text-align:right">46%</span>
+      </div>
+
+      <!-- Økonomi -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Økonomi</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:21%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">21%</div>
+          <div style="width:18%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">18%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--amb);font-style:italic;text-align:right">39%</span>
+      </div>
+
+      <!-- Ledelse -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Ledelse</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:20%;background:var(--red);display:flex;align-items:center;padding-left:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">20%</div>
+          <div style="width:18%;background:var(--amb);display:flex;align-items:center;padding-left:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.9)">18%</div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--amb);font-style:italic;text-align:right">38%</span>
+      </div>
+
+      <!-- Marketing -->
+      <div style="display:grid;grid-template-columns:96px 1fr 60px;gap:12px;align-items:center">
+        <span style="font-size:12px;color:var(--t2);font-weight:600">Marketing</span>
+        <div style="height:22px;background:var(--s2);border-radius:4px;overflow:hidden;display:flex">
+          <div style="width:5%;background:var(--red)"></div>
+          <div style="width:5%;background:var(--amb)"></div>
+        </div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--gl);font-style:italic;text-align:right">10%</span>
+      </div>
+
+    </div>
+
+    <!-- Legend + key callout -->
+    <div style="display:flex;align-items:center;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--br);flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:2px;background:var(--red)"></div><span style="font-size:11px;color:var(--t3)">Admin burden</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:2px;background:var(--amb)"></div><span style="font-size:11px;color:var(--t3)">Firefighting</span></div>
+      <div style="flex:1"></div>
+      <div style="font-size:12px;color:var(--t2);font-style:italic">Indkøb spends <strong>68%</strong> of its week reacting. Lager spends <strong>60%</strong>. Less than one full-time purchaser is actually purchasing.</div>
+    </div>
+  </div>
+
+  <!-- THE PARADOX -->
+  <div class="paradox" style="margin-bottom:20px">
+    <div class="paradox-grid"></div>
+    <div class="paradox-content">
+      <div class="paradox-q">The finding that explains everything else</div>
+      <h3 class="paradox-title">Business Central is the most important system at Fagerberg. <em>But email is doing its job.</em></h3>
+      <div class="paradox-bars">
+        <div class="pbar">
+          <div class="pbar-lbl">Microsoft Outlook<span class="pbar-sub">Email coordination — 16 days</span></div>
+          <div class="pbar-track"><div class="pbar-fill" style="width:100%;background:var(--red)">178h</div></div>
+          <div class="pbar-val red">178h</div>
+        </div>
+        <div class="pbar">
+          <div class="pbar-lbl">Microsoft Edge<span class="pbar-sub">~80% of this is BC accessed via browser</span></div>
+          <div class="pbar-track"><div class="pbar-fill split" style="width:85%">152h</div></div>
+          <div class="pbar-val amb">152h</div>
+        </div>
+        <div class="pbar">
+          <div class="pbar-lbl">BC direct<span class="pbar-sub">Only what Insightful logged as standalone</span></div>
+          <div class="pbar-track"><div class="pbar-fill" style="width:17%;background:var(--b2);color:var(--tx)">30h</div></div>
+          <div class="pbar-val tx">30h</div>
+        </div>
+      </div>
+      <div class="paradox-takeaway">
+        <div class="paradox-takeaway-num">6×</div>
+        <div class="paradox-takeaway-text"><strong>6 times more time in email than in BC over 16 days.</strong> Not because the team prefers email — because BC pushes nothing, triggers nothing, notifies nobody. So Outlook became the workflow engine. <strong>That is the root cause of 134 hours lost every week.</strong></div>
+      </div>
+      <!-- ONE DIRECT CONSEQUENCE -->
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--br)">
+        <div style="background:var(--red-light);border:1px solid rgba(196,26,26,.15);border-left:3px solid var(--red);border-radius:var(--r-sm);padding:14px 16px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:6px">Direct consequence</div>
+          <div style="font-size:12.5px;font-weight:600;color:var(--tx);margin-bottom:4px">BC triggers nothing automatically</div>
+          <div style="font-size:12px;color:var(--t2);line-height:1.55">No alerts when POs confirm, delivery dates change, or goods arrive. The team uses Outlook to fill this gap across the whole company. <span style="color:var(--t3);font-style:italic">→ See Problems & solutions #1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 FINDINGS -->
+  <div class="card-white" style="margin-bottom:20px">
+
+
+    <div class="card-label">Five things the data shows — that no interview would have found alone</div>
+    <div class="finding"><div class="finding-n">01</div><div><div class="finding-title">BC is a filing cabinet, not a workflow engine</div><div class="finding-body">Data goes in manually and sits there. Nothing triggers automatically. The team built a workaround system out of Outlook — 178h of reactive email coordination every fortnight — because BC gives them no alternative.</div></div></div>
+    <div class="finding"><div class="finding-n">02</div><div><div class="finding-title">The company's complexity is growing faster than its processes</div><div class="finding-body">Product range, supplier base, and customer count have all expanded. The tooling and workflows have not kept pace. One sales engineer joined with one product area and now manages seven. Starting at Fagerberg was described as "climbing Everest twice."</div></div></div>
+    <div class="finding"><div class="finding-n">03</div><div><div class="finding-title">Critical knowledge lives in people, not systems</div><div class="finding-body">One person is the only one who can update price lists for the whole Teknik team. A sales engineer carries 340 customer accounts primarily in memory. A 29-year veteran has knowledge documented nowhere. When they retire, that knowledge retires with them.</div></div></div>
+    <div class="finding"><div class="finding-n">04</div><div><div class="finding-title">Finance is absorbing errors it cannot fix</div><div class="finding-body">49% of Finance screen time in BC — highest in the company — is spent investigating mistakes made upstream by other departments. The Finance team is quality control for the entire order pipeline, with no authority to fix any of the causes.</div></div></div>
+    <div class="finding"><div class="finding-n">05</div><div><div class="finding-title">Leadership is too operational to be strategic — and the load creates that</div><div class="finding-body">Leadership spends the majority of the day on operational tasks rather than strategy — not by choice, but because the team cannot move fast enough without escalating upward. The reason the systems haven't been fixed is that the person responsible for fixing them doesn't have the time to fix them. A closed loop.</div></div></div>
+  </div>
+  </div>
+
+  <!-- PDF LOOP -->
+  <div class="loop-ill" style="margin-bottom:20px">
+    <div class="loop-ill-sub">The most striking cross-departmental finding</div>
+    <h3 class="loop-ill-title">Three people in three departments are doing <em>the exact same task</em> — and none of them know it.</h3>
+    <div style="background:var(--red-light);border:1px solid rgba(196,26,26,.15);border-left:3px solid var(--red);border-radius:var(--r-sm);padding:12px 16px;margin-bottom:18px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:5px">Why this matters</div>
+      <div style="font-size:12px;color:var(--t2);line-height:1.55">Teknik, Indkøb, and Finance are all reading supplier PDFs and typing data into BC manually. Three separate workflows for one identical problem. Solving it once solves it three times. <span style="color:var(--t3);font-style:italic">→ See Problems & solutions #2, 3, 4</span></div>
+    </div>
+    <div class="loop-stage">
+      <div class="loop-actor">
+        <div class="loop-actor-dept">Teknik · Item creation</div>
+        <div class="loop-actor-role">Technical Project Manager</div>
+        <div class="loop-actor-task">Supplier PDF arrives → reads specs → constructs 8–10 character product code digit by digit → copies into BC. 4–8 hours per week.</div>
+      </div>
+      <div class="loop-actor">
+        <div class="loop-actor-dept">Indkøb · Order confirmations</div>
+        <div class="loop-actor-role">Purchaser</div>
+        <div class="loop-actor-task">~30 supplier PDFs per day → opens each one next to BC purchase order → compares line by line. 80% match perfectly. Every single one gets identical manual treatment.</div>
+      </div>
+      <div class="loop-actor">
+        <div class="loop-actor-dept">Finance · Invoice matching</div>
+        <div class="loop-actor-role">Accountant</div>
+        <div class="loop-actor-task">Supplier invoice PDFs → manually verifies against BC purchase orders → investigates discrepancies on 15–30% of invoices. Highest BC screen-time ratio in the company.</div>
+      </div>
+    </div>
+    <div class="loop-arrow-down">all three feed the same destination · none are automated</div>
+    <div class="loop-bc">
+      <div class="loop-bc-label">Business Central</div>
+      <div class="loop-bc-text">One system. Three identical manual entry points. <strong>Solving this once solves it three times simultaneously.</strong></div>
+    </div>
+  </div>
+
+  <!-- 5 PATTERNS COMPACT -->
+  <div style="margin-bottom:14px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin-bottom:8px;font-weight:700">Five more patterns — each crossing department boundaries</div>
+    <div style="font-size:13px;color:var(--t2);line-height:1.65;max-width:780px">These patterns only become visible when you look across all seven departments at the same time. None of them are visible from inside any single department — which is why they have persisted. Each one is a problem that cannot be solved by one team acting alone. Every solution has to be designed across the seams.</div>
+  </div>
+  <div class="pattern-strip" style="margin-bottom:24px">
+    <div class="pattern-mini">
+      <div class="pattern-mini-num">Pattern 02 · Master data</div>
+      <div class="pattern-mini-title">Three symptoms, one root cause</div>
+      <div class="pattern-mini-text">Teknik: part numbers don't match supplier formats. Marketing: same product has different names everywhere. Sales: can't trust BC prices. <strong>No master data standard. Three workarounds.</strong></div>
+    </div>
+    <div class="pattern-mini">
+      <div class="pattern-mini-num">Pattern 03 · Revenue chain</div>
+      <div class="pattern-mini-title">A chain nobody sees end-to-end</div>
+      <div class="pattern-mini-text">No supplier KPIs → unreliable delivery dates → slow quotes → lost deals. A customer confirmed buying elsewhere because a competitor was faster. <strong>Every link is a different department.</strong></div>
+    </div>
+    <div class="pattern-mini">
+      <div class="pattern-mini-num">Pattern 04 · Quote pipeline</div>
+      <div class="pattern-mini-title">Four bottlenecks that compound</div>
+      <div class="pattern-mini-text">Incomplete specs → item missing → supplier query → price unverified. <strong>1–2 weeks per standard quote. A confirmed lost deal.</strong></div>
+    </div>
+    <div class="pattern-mini">
+      <div class="pattern-mini-num">Pattern 05 · Knowledge risk</div>
+      <div class="pattern-mini-title">Retirement is the biggest tech risk</div>
+      <div class="pattern-mini-text">50% of respondents have 7+ years at Fagerberg. Critical knowledge — pricing, compatibility, customer history — <strong>exists nowhere in any system.</strong></div>
+    </div>
+    <div class="pattern-mini">
+      <div class="pattern-mini-num">Pattern 06 · Marketing</div>
+      <div class="pattern-mini-title">Generates leads Sales can't absorb</div>
+      <div class="pattern-mini-text">Campaign results emailed to one salesperson with ~200 open quotes. No attribution. <strong>No way to measure marketing's contribution to the 2029 target.</strong></div>
+    </div>
+    <div class="pattern-mini" style="background:var(--tx);color:#fff;border-color:var(--tx)">
+      <div class="pattern-mini-num" style="color:var(--blue)">The thread</div>
+      <div class="pattern-mini-title" style="color:#fff;font-style:italic">Every pattern crosses departments</div>
+      <div class="pattern-mini-text" style="color:rgba(255,255,255,.7)"><strong style="color:#fff">No one inside Fagerberg can see any of these from where they sit.</strong> That is why the solutions must be designed across departments, not within them.</div>
+    </div>
+  </div>
+
+  <!-- DATA INPUT RESPONSIBILITY CONCLUSION -->
+  <div style="background:var(--tx);border-radius:var(--r);padding:28px 32px;margin-top:4px">
+    <div style="display:flex;align-items:flex-start;gap:20px">
+      <div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;background:rgba(64,117,193,.25);display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4075c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin-bottom:8px;font-weight:700">Conclusion from the analysis</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#fff;line-height:1.2;margin-bottom:10px;font-style:italic">Data input is everyone's responsibility — and right now, nobody owns it.</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;max-width:740px">Every interview surfaced the same underlying tension: decisions are being made on data that nobody fully trusts. Prices that may be outdated. Part numbers that don't match. Delivery dates that were entered incorrectly months ago. The operational AI solutions in this report will only work if the data they run on is reliable. If that doesn't change — if teams don't take ownership of what they put into BC — every automation we build will amplify the inaccuracies rather than solve them. <strong style="color:#fff">Better tools make bad data move faster. That is not a good outcome.</strong> The single biggest non-technical condition for success is a shared commitment to data quality as a standard, not an afterthought.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════ DEPARTMENT SUMMARIES ════════ -->
+<section id="s-depts" class="section">
+  <div class="sec-eyebrow">02 — Department view</div>
+  <h2 class="sec-title">Inside each <strong>department</strong></h2>
+  <p class="sec-body">What the data shows when you go department by department. Each team experiences the same underlying problems differently — from a different angle, with a different face. None of them can see each other's version.</p>
+
+  <!-- INDKØB -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--red);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:5px">Indkøb · Purchasing</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">The main culprit is order confirmations</div>
+      </div>
+      <div style="background:rgba(196,26,26,.07);border:1px solid rgba(196,26,26,.15);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--red);font-style:italic;line-height:1">68%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Every day, ~30 supplier confirmations arrive as PDFs. Every single one is manually opened, compared to the BC purchase order, and entered by hand — even when they match perfectly. Mads described it directly: <em style="color:var(--t3)">"It often comes to a standstill because the correct data has not been entered into the system."</em></div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">The firefighting comes from outside. When something is wrong — wrong price, wrong date, wrong spec — Indkøb cannot fix it. They have to go to Teknik because prices and specifications are owned by product managers. Mads spends more than 50% of his time on admin, and 25–50% firefighting problems created in other departments.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">Magic wand: "Correct master data and Power BI." He has been saying this since he started at Fagerberg.</div>
+  </div>
+
+  <!-- LAGER -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--red);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:5px">Lager · Warehouse</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">The most manually intensive role in the building — and the least visible</div>
+      </div>
+      <div style="background:rgba(196,26,26,.07);border:1px solid rgba(196,26,26,.15);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--red);font-style:italic;line-height:1">60%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Allan runs a warehouse of over 100,000 SKUs — alone. His Insightful data shows 17 hours in Microsoft Edge (BC) over 16 days — the highest single-application usage by any warehouse-type role in the company. He is not occasionally in BC. It is almost his entire digital day.</div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">His single biggest time consumer: serial and lot numbers. For a product line with 40 pieces, he writes each number on paper first, then types each one manually into BC — 40 individual entries. Every day. He uses three separate systems per international shipment: BC for the order, nShift for the label, MyDHL for DHL packages — none connected. Every Iceland shipment requires manually gathering dimensions, weight, tariff number, country of origin, and customer phone number from four different BC screens before the shipment can even begin.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">Magic wand: "Serial/lot numbers automatically entered. Picks automatically generated when goods arrive. Certificates and documents automatic." Every step described is the same bottleneck — the system doesn't feed information to the warehouse, so the warehouse has to manually collect it every time.</div>
+  </div>
+
+  <!-- TEKNIK -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--red);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:5px">Teknik · Technical Project Management</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">The firefighting is structural — it comes with the job as currently designed</div>
+      </div>
+      <div style="background:rgba(196,26,26,.07);border:1px solid rgba(196,26,26,.15);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--red);font-style:italic;line-height:1">56%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive · mostly firefighting</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Creating item numbers is the single biggest time consumer. Troels listed it first. Nikolaj second. Claus described updating price lists across 27 suppliers. Every new product — and new products are the majority of orders — requires manually constructing a product code, finding technical specs, verifying the price, and entering everything into BC. This is not occasional. It is constant.</div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">The firefighting label fits because Teknik is the department everyone else escalates to. Sales needs a price — calls Teknik. Indkøb has a spec question — calls Teknik. Service needs a spare part identified — calls Teknik. The department is doing its own job and absorbing the overflow from four other departments simultaneously. When colleagues don't know something, they walk to the person who does — which means the expert is constantly pulled from their own work.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">Nikolaj's magic wand: "A faster Business Central." Kenneth: the ERP is his biggest frustration, top 3. Claus: price list matching via VLOOKUPs manually for 27 suppliers.</div>
+  </div>
+
+  <!-- SALG DK -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--amb);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--amb);font-weight:700;margin-bottom:5px">Salg DK · Sales Denmark</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">Sales is doing sales work and two other jobs at the same time</div>
+      </div>
+      <div style="background:rgba(201,122,0,.08);border:1px solid rgba(201,122,0,.18);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--amb);font-style:italic;line-height:1">56%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive · mostly admin</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Robert manages 340 customer accounts. System integration score: 1 out of 5. Every customer meeting generates paper notes, then re-entered into email, then calendar, then CRM — four entries for one meeting. René manages 300+ accounts across seven product areas. Quote turnaround: 14 to 60 days. Industry benchmark: same day.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">René's magic wand: "An app-based CRM where I can create quotes and orders directly, without going through BC."</div>
+  </div>
+
+  <!-- SERVICE -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--amb);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--amb);font-weight:700;margin-bottom:5px">Service</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">The entire workflow runs through email and calendar — BC is barely in it</div>
+      </div>
+      <div style="background:rgba(201,122,0,.08);border:1px solid rgba(201,122,0,.18);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--amb);font-style:italic;line-height:1">46%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Mikael's three main tools: email, calendar, Business Central — in that order. Service coordination lives outside the system it should be in. Every request arrives by email. Status tracking happens in a calendar. Christian, the field technician, has to describe every completed task in both BC and his calendar — the same information entered twice, every time. His magic wand: "Avoid doing the same work step multiple times."</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">The Service Coordinator's Outlook:BC ratio is 9× — highest in the company. Mikael's magic wand: "A proper BC service module."</div>
+  </div>
+
+  <!-- ØKONOMI -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--amb);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--amb);font-weight:700;margin-bottom:5px">Økonomi · Finance</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">Finance's reactive time has almost nothing to do with Finance's own work</div>
+      </div>
+      <div style="background:rgba(201,122,0,.08);border:1px solid rgba(201,122,0,.18);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--amb);font-style:italic;line-height:1">39%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Pia's first task every morning: check manually whether goods have arrived in the warehouse — because the warehouse has no digital signal to Finance. Invoices wait 2–3 weeks for goods to be registered. 49% of Finance screen time in BC is investigating mistakes made upstream by other departments. Price discrepancies on 15–30% of invoices. She cannot correct prices herself — no authority. Five hours per week just on that one problem.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">Pia's magic wand: "A tool to see immediately if goods have arrived in stock." Ghita: "Less clicking to approve work in Business Central."</div>
+  </div>
+
+  <!-- LEDELSE -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--blue);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:700;margin-bottom:5px">Ledelse · Leadership</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">Reactive because the systems below have not been fixed</div>
+      </div>
+      <div style="background:var(--bdim);border:1px solid rgba(64,117,193,.2);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--blue);font-style:italic;line-height:1">38%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Strategy time: 0–10%. The operational load is spread across everything — quotes, delayed orders, IT, purchasing, quality assurance. These land on leadership's desk not because of poor delegation, but because the team lacks the tools to resolve things independently. Leadership identifies the exact same bottleneck — item creation and price updates — as the newest member of Teknik. It is not a knowledge gap. It is a systems gap everyone is working around.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">Magic wand: "Automatic item creation and price updates." The person responsible for fixing the systems doesn't have the time to fix them. A closed loop.</div>
+  </div>
+
+  <!-- MARKETING -->
+  <div style="background:var(--bg);border:1px solid var(--br);border-left:3px solid var(--gl);border-radius:var(--r);padding:22px 26px;margin-bottom:12px;box-shadow:var(--sh)">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;margin-bottom:14px">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--gl);font-weight:700;margin-bottom:5px">Marketing</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx);line-height:1.2;margin-bottom:6px">Low not because everything works — but because the work is self-contained</div>
+      </div>
+      <div style="background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.2);border-radius:var(--r-sm);padding:10px 16px;text-align:center;flex-shrink:0">
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--gl);font-style:italic;line-height:1">10%</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Reactive</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:10px">Rikke's work — content, website, email campaigns — doesn't depend on BC. She isn't waiting for confirmations or chasing supplier quotes. But her problems are real: the same product has different names in BC, on the website, in a supplier spreadsheet, and in colleagues' emails. Every product description requires investigation before publishing. And every newsletter campaign requires a manual export-import between BC and ActiveCampaign — two systems with no connection, every single time.</div>
+    <div style="background:var(--bdim);border-left:3px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:11.5px;color:var(--t3);font-style:italic">Magic wand: "A unified tracking and lead-handling setup that documents and scales what creates pipeline." AI familiarity score: 4.0 — highest in the company.</div>
+  </div>
+</section>
+
+<!-- ════════ PROBLEMS & SOLUTIONS ════════ -->
+<section id="s-problems" class="section">
+  <div class="sec-eyebrow">03 — Problems & solutions</div>
+  <h2 class="sec-title">19 problems. <strong>19 solutions.</strong> All quantified.</h2>
+  <p class="sec-body">Every problem below is backed by data from the tracking, interviews, or questionnaires — usually all three. Click any item to expand the full detail.</p>
+
+  <div class="total-strip">
+    <div class="total-cell"><div class="total-val"><strong>~195h</strong></div><div class="total-lbl">Recoverable hours/week</div></div>
+    <div class="total-cell"><div class="total-val"><strong>~10,200h</strong></div><div class="total-lbl">Recoverable hours/year</div></div>
+    <div class="total-cell"><div class="total-val"><strong>~5.9 FTE</strong></div><div class="total-lbl">Equivalent capacity freed</div></div>
+    <div class="total-cell"><div class="total-val"><strong>~3.2M DKK</strong></div><div class="total-lbl">Recoverable/year @ 550K/FTE</div></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:24px">
+    <div class="card" style="border-left:3px solid var(--blue)">
+      <div class="card-label" style="color:var(--blue)">Operational AI — automates tasks</div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.65">The 15 problems below. Things the team already does manually and wants a machine to do instead. Each one has a quantified cost and a concrete solution.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--amb)">
+      <div class="card-label" style="color:var(--amb)">Innovation AI — creates new capabilities</div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.65">The 9 opportunities in the next section. Things the team doesn't do at all today — because there was no time, the data wasn't surfaced, or the capability didn't exist.</div>
+    </div>
+  </div>
+
+  <div class="cat-hdr"><div class="cat-tag">Category A</div><div class="cat-name">Fix the foundation</div><div class="cat-desc">Things actively broken and costing hours every single day. Must be solved before anything else makes sense.</div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">1</div><div><div class="prob-title">BC system freezes — 20–30 seconds at a time, all day, every active user</div><div class="prob-sub">Affects every active BC user across all departments — confirmed by 7+ team members independently</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-r">Largest single loss</span><span class="badge b-n">All departments</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>80h</strong>/wk</div><div class="prob-hrs-lbl">lost company-wide</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">BC freezes for 20–30 seconds repeatedly throughout the day. Every active BC user estimates approximately 1 hour lost per person per day. At 16 active users × 1h/day × 5 days = 80h/week lost to a system doing nothing. A new computer helped temporarily then degraded — suggesting server-side bottleneck, not hardware.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>80h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>4,160h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~1.3M DKK</strong></div><div class="money-lbl">Annual cost at 550K/FTE</div></div></div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">BC environment performance audit and optimisation</div><div class="sol-text">Commission a performance audit from the external BC provider with specific freeze frequency data. Identify whether the bottleneck is server capacity, database query load, or concurrent user conflicts. Infrastructure fix — no new tools. The single highest-ROI intervention in the entire analysis. 80h/week recovered at zero new software cost.</div></div><div class="wand-box">"A faster Business Central" · "ERP update" · "Shorter BC wait times and fewer approval clicks"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">2</div><div><div class="prob-title">Manual item number creation — PDF to BC digit by digit</div><div class="prob-sub">Teknik — cited by 5 of 7 respondents. Blocks 50%+ of all quotations from proceeding.</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-r">Quotation blocker</span><span class="badge b-n">Teknik · Ledelse</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>21h</strong>/wk</div><div class="prob-hrs-lbl">→ 15h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Every new product requires a manually created item number in BC before a quotation can be produced. Process: receive supplier PDF → read specifications → construct product code digit by digit → copy into BC with full human-readable description. More experienced members spend 4–5h/week; less experienced up to 8h. Leadership created items personally on the morning of the interview with us. 50%+ of all quotations require new item creation or price updates before they can proceed.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>21h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>1,092h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~343K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 70% automatable</div><div class="sol-box"><div class="sol-title">AI-assisted item creation — supplier PDF to BC with one approval click</div><div class="sol-text">Supplier PDF or email arrives → AI reads the technical specification → constructs the product code and human-readable description → presents a pre-filled BC entry for review → human approves with one click → writes to BC. For standard configurations, AI does 90% of the work. Recovers ~15h/week and removes the quotation bottleneck for 50%+ of all quotes.</div></div><div class="wand-box">"Automatic item creation and price updates" · "Automated standard V-code generation so I can focus on complex technical work"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">3</div><div><div class="prob-title">Order confirmation matching — ~30 PDFs per day, all manual</div><div class="prob-sub">Indkøb — both purchasers named this independently as their #1 automation target</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-n">Indkøb · Finance · Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>12.5h</strong>/wk</div><div class="prob-hrs-lbl">→ 10h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">~30 supplier order confirmations arrive daily as PDFs. Each is manually opened, compared line by line to the BC purchase order, and entered into BC. 30–60 min per day spent on this task. 80% of confirmations match without any discrepancy — yet every one receives identical manual treatment. When wrong dates are entered, BC reservations silently disappear and customers never receive delivery confirmations.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>12.5h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>650h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~204K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 80% automatable</div><div class="sol-box"><div class="sol-title">Automated PDF matching — exceptions only need human review</div><div class="sol-text">AI reads incoming PDF confirmation → matches against BC purchase order → clean matches update BC automatically → discrepancies (price variance >3%, date change, quantity mismatch) flagged with specifics for human review. Green/amber/red status. Only exceptions need attention. This exact flow was described unprompted in one of the interviews.</div></div><div class="wand-box">"Automation of the order confirmation process — one button, if everything matches it updates and we move on"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">4</div><div><div class="prob-title">Manual invoice processing — Finance absorbing upstream errors daily</div><div class="prob-sub">Finance — 49% of tracked screen time in BC investigating mistakes made in other departments</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-n">Finance · Teknik · Indkøb · Warehouse</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>20h</strong>/wk</div><div class="prob-hrs-lbl">→ 12h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">49% of tracked Finance screen time in BC — highest ratio in the company — on manual invoice processing: checking daily whether goods have arrived (no automatic warehouse trigger), investigating why invoices didn't auto-match (discrepancy rate: "often, 15–30%"), and posting invoices manually. Invoices sit unprocessed for 2–3 weeks waiting for goods. Finance is quality control for the entire order pipeline with no authority to fix the upstream root causes.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>20h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>1,040h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~327K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 60% automatable</div><div class="sol-box"><div class="sol-title">Goods arrival trigger + automated invoice matching rules</div><div class="sol-text">When goods are received in the warehouse, BC automatically notifies Finance with the PO reference — no more manual daily checking. Improved auto-matching rules reduce the 15–30% discrepancy rate. Price discrepancies route automatically to the relevant Teknik product manager. Date discrepancies route to Purchasing. Only genuine exceptions reach Finance.</div></div><div class="wand-box">"A tool to see immediately if goods have arrived in stock" · "Shorter BC wait times and fewer approval clicks"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">5</div><div><div class="prob-title">Price list matching — VLOOKUP chains across 27 suppliers, one person only</div><div class="prob-sub">Teknik — single-person dependency. When unavailable, price lists don't update. Outdated prices flow into every quote.</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-a">Single-person risk</span><span class="badge b-n">Teknik · Salg DK · Finance</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>~540h</strong>/yr</div><div class="prob-hrs-lbl">→ ~405h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">25–30 supplier price lists arrive annually. Each has its own part number format — different separators, capitalisations, conventions. Manual VLOOKUP chains built to match supplier numbers to Fagerberg's internal numbers. On a good day, 50–80% match automatically. The rest are manual. One team member is the only person who knows the process. When unavailable, price lists don't get updated, and outdated prices create margin errors and broken trust in BC data.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>540h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>45h</strong></div><div class="money-lbl">Lost per month</div></div><div class="money-cell"><div class="money-val"><strong>~170K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 75% automatable</div><div class="sol-box"><div class="sol-title">Fuzzy matching tool — supplier Excel to BC with format-variation handling</div><div class="sol-text">Tool takes supplier Excel → applies fuzzy matching resolving format variations (dots/dashes/spaces/capitalisation) → matches to BC item numbers → presents matched/unmatched items with confidence scores → any team member approves and imports in one action. Democratises the process, removes single-person dependency, reduces a 20-hour process per supplier to under 2 hours. Makes BC prices trustworthy company-wide.</div></div><div class="wand-box">"Pull out all part numbers from this supplier and match it with this Excel sheet — I shouldn't have to build all the lookup functions manually"</div></div></div>
+
+  <div class="cat-hdr"><div class="cat-tag">Category B</div><div class="cat-name">Connect the company</div><div class="cat-desc">Problems that exist because departments don't communicate through systems — they communicate through email, calls, and walking to each other's desks.</div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">6</div><div><div class="prob-title">Quotation pipeline — four sequential manual bottlenecks, 1–2 week turnaround</div><div class="prob-sub">Cross-department — a customer confirmed going elsewhere for a faster quote</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-r">Direct revenue impact</span><span class="badge b-n">Salg DK · Teknik · Indkøb · Ledelse</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>1–2 wks</strong></div><div class="prob-hrs-lbl">typical turnaround</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The four bottlenecks</div><div class="prob-text">1. Incomplete customer specs — back-and-forth adds 1–2 days. 2. Missing item numbers — 50%+ of quotes need item creation before proceeding. 3. Supplier delivery time queries — up to 1.5 days wait for data in the supplier's own system. 4. Untrusted prices — sales engineers maintain parallel spreadsheets because BC prices may be outdated. Win rate: 30% overall. Lost-quote reason codes exist in BC but have never been analysed.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">End-to-end automated quotation pipeline — human approves, system executes</div><div class="sol-text">Inquiry arrives → AI checks completeness → flags missing specs → checks BC for existing items → flags items for creation → queries supplier delivery portal automatically → pulls current trusted price → assembles draft quote → human reviews and approves → sends. Standard products: turnaround drops from days to under 1 hour. Activate the lost-quote reason code reporting immediately — years of competitive data, zero additional work.</div></div><div class="wand-box">"Answer all inquiries very fast" · "Same-day turnaround on quotations" · "App-based CRM to create quotes without BC"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">7</div><div><div class="prob-title">Institutional knowledge in people, not systems — existential succession risk</div><div class="prob-sub">Company-wide — 50% of respondents have 7+ years tenure. Knowledge undocumented. Retirement wave approaching.</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-r">Existential risk</span><span class="badge b-n">All departments</span></div></div><div class="prob-r"><div class="prob-hrs">Unquantified</div><div class="prob-hrs-lbl">but irreplaceable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">One team member is the only person who can update price lists for the whole Teknik team. A sales engineer has 340 customer accounts primarily in their own memory. A colleague with 29 years at Fagerberg has knowledge documented nowhere. Starting at Fagerberg was described as "climbing Everest twice." When senior team members are unavailable, work stops or mistakes happen.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">Internal knowledge base — Fagerberg AI assistant connected to BC, SharePoint, and supplier documents</div><div class="sol-text">Fagerberg-specific AI assistant: "What bracket connects this valve to this actuator?" → answer from existing BOMs. "What is the lead time for this supplier?" → from purchase order history. "Has this customer bought this before?" → from BC sales data. Knowledge that lives in 15-year veterans becomes accessible to first-year employees. When experienced team members retire, their knowledge stays in the system. One team member already uses Claude personally and said: "I don't know why I haven't used it for Fagerberg yet."</div></div><div class="wand-box">"A shared knowledge system so people are not so dependent on each other"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">8</div><div><div class="prob-title">Return case handling — 4 unlinked BC documents per case, ~25 chase emails daily</div><div class="prob-sub">Indkøb / Quality — 5–10 cases/week × 30 min setup + ~25 status-chase emails per day</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-n">Indkøb · Teknik · Service · Finance</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>8h</strong>/wk</div><div class="prob-hrs-lbl">→ 5h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Every return requires 4 separate BC documents: sales return order, return purchase order, purchase order, and sales order. None are automatically linked. Document numbers manually copied between all four. Status tracked via Outlook calendar reminders and free-text BC notes. ~25 status-chase emails per day. 5–10 cases/week × 30 min setup = 3.75h/week + ~4h/week on email coordination.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>8h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>416h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~131K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 65% automatable</div><div class="sol-box"><div class="sol-title">Unified return case view — all 4 documents linked automatically on creation</div><div class="sol-text">BC extension creates all 4 documents in one action with automatic links. Single case view shows status across the full chain. Automated customer and supplier notifications at each stage transition. BC-native follow-up triggers replace Outlook calendar reminders. 25 daily chase emails eliminated.</div></div><div class="wand-box">"Connect the 4 BC return documents into one unified case" · "Full workflow automation from order receipt to resolution"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">9</div><div><div class="prob-title">Quote follow-up falling through — ~200 open quotes, no systematic tracking</div><div class="prob-sub">Salg DK — customers buying elsewhere before follow-up is made</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-a">Win rate impact</span><span class="badge b-n">Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>5h</strong>/wk</div><div class="prob-hrs-lbl">+ lost deal upside</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">~200 open quotes, cannot personally follow up on all of them. Small quotes especially fall through. Win rate: 30% overall — industry benchmark for technical distributors: 35–45%. Lost-quote reason codes exist in BC (8 categories) but have never been analysed. Years of competitive intelligence unused.</div><div class="prob-sec">Solution — 80% automatable</div><div class="sol-box"><div class="sol-title">Automated quote follow-up sequences with individual thresholds</div><div class="sol-text">Day 3 → auto email to customer. Day 7 → second nudge. Day 14 → flagged for personal call. Value threshold set individually per sales engineer (specifically requested). Quotes below threshold run automatically. Lost-quote reason codes activated and reported monthly — competitive intelligence already in BC, never used.</div></div><div class="wand-box">"Auto follow-up on small quotes" · "Someone else does the follow-up — I get the project in, hand it off, and never see it again"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">10</div><div><div class="prob-title">BOM exact-match missing — wrong BOMs causing assembly failures approximately weekly</div><div class="prob-sub">Teknik / Warehouse — incompatibilities discovered on the assembly floor on delivery day</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-r">Assembly failure risk</span><span class="badge b-n">Teknik · Warehouse · Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs">~weekly</div><div class="prob-hrs-lbl">delivery delays</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">BC returns all BOMs containing any queried components — not exact matches. A 4-part BOM search returns 25+ results. Engineers check the first two and give up, creating a new BOM that may already exist. When the wrong BOM reaches the assembly floor, the incompatibility is discovered on the day of — or the day before — promised delivery. Emergency procurement, assembly restart, customer delay. Approximately weekly.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">BOM exact-match finder + component compatibility engine</div><div class="sol-text">BC extension adds exact-match search — given specific components, returns only BOMs containing exactly those parts. Component compatibility engine: enter valve model and actuator model, system returns correct mounting kit based on existing BOM history. "If I have this valve and this actuator, tell me which bracket I need." The data exists in historical BOMs — it just cannot be queried intelligently today.</div></div><div class="wand-box">"If I have this valve and this actuator, find out which bracket I need — AI should be able to do that based on existing BOMs"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">11</div><div><div class="prob-title">Supplier document version control — no alert when datasheets or certificates update</div><div class="prob-sub">Teknik / Marketing — customers finding newer versions on supplier websites</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-b">Compliance risk</span><span class="badge b-n">Teknik · Marketing · Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs">~2h/wk</div><div class="prob-hrs-lbl">+ compliance risk</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Datasheets and certificates exist in two locations — SharePoint and website back-office — with no automated sync. When a supplier updates a document, Fagerberg receives no notification. Customers go to supplier websites, find newer versions, call Fagerberg with the discrepancy. For compliance certificates an outdated declaration of conformity is a regulatory risk.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">Automated supplier website monitoring + single-source document store</div><div class="sol-text">Automated monitoring of supplier product pages — when a document changes, Fagerberg receives an alert with the specific product and link to the new version. Single document store: updating in SharePoint automatically updates the website link. No separate upload, no broken links from renamed files.</div></div><div class="wand-box">"Some kind of lookup that monitors our suppliers — if a supplier updates a datasheet, we get a flag or an email"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">12</div><div><div class="prob-title">Sales field data entry — paper notes re-entered into 4 systems after each meeting</div><div class="prob-sub">Salg DK — 3–5 meetings per day on road days, all re-entered manually that evening</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-b">Proactive sales blocker</span><span class="badge b-n">Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs">~4h/wk</div><div class="prob-hrs-lbl">on data re-entry</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Meeting notes written by hand → re-entered into email → calendar → CRM. Four separate entries for one meeting. 3–5 meetings per day on road days = 12–20 re-entries each evening. Follow-ups forgotten when volume is high. Sales engineers describe their ideal week as 3–4 days on the road. The office data-entry burden makes that structurally impossible.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">Mobile CRM layer over BC + voice-to-note capture</div><div class="sol-text">Lightweight mobile interface: create a quote from a phone, log a meeting note that syncs to BC automatically, check delivery status, see open quote pipeline — no BC login required on the road. Voice-to-CRM: record 2-minute voice memo after leaving a customer → AI transcribes, extracts action items, creates BC entry, sends summary to Teknik. Four-system re-entry loop disappears.</div></div><div class="wand-box">"An app-based CRM where I can create quotes and orders directly without going through BC"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">13</div><div><div class="prob-title">BC and ActiveCampaign disconnected — manual export-import every newsletter</div><div class="prob-sub">Marketing — previous IT provider attempted integration and failed. No lead attribution exists.</div><div class="prob-tags"><span class="badge b-b">Moderate</span><span class="badge b-b">Marketing growth blocker</span><span class="badge b-n">Marketing · Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs">~1h</div><div class="prob-hrs-lbl">per campaign</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Every campaign: export contact lists from BC → combine in Excel → import into ActiveCampaign → manually sync unsubscribes back to BC. No attribution connects campaigns to revenue. Campaign results sent to salespeople by email — marketing never learns what happened to the leads.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">Native BC/ActiveCampaign sync + UTM tracking + lead-to-opportunity pipeline</div><div class="sol-text">Bidirectional API sync — contacts update automatically, unsubscribes sync in real-time. UTM tracking connects website visits to campaigns. Leads from ActiveCampaign flow directly into BC as sales opportunities. Marketing becomes measurable. Marketing's contribution to the 2029 target trackable for the first time.</div></div><div class="wand-box">"A unified tracking and lead-handling setup that documents and scales what creates pipeline"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">14</div><div><div class="prob-title">Supplier performance tracked by memory — no KPIs, no data, no leverage</div><div class="prob-sub">Indkøb — "based on experience and memory" (direct quote from interview)</div><div class="prob-tags"><span class="badge b-b">Moderate</span><span class="badge b-b">Strategic gap</span><span class="badge b-n">Indkøb · Teknik · Salg DK · Finance</span></div></div><div class="prob-r"><div class="prob-hrs">Strategic</div><div class="prob-hrs-lbl">cost unquantified</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">The most operationally painful suppliers cause daily friction — unreliable confirmations, slow responses, mismatched dates. No formal performance data exists. No scorecards, no structured reviews. Fagerberg absorbs supplier inefficiency as internal admin work rather than using data as commercial leverage.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">Supplier performance dashboard in Power BI — data already exists in BC</div><div class="sol-text">Pull from BC: on-time delivery rate, price deviation frequency, confirmation response time, claim rate — per supplier, per quarter. Monthly report, quarterly review meeting cadence. Fagerberg gains evidence-based leverage in supplier conversations. The data exists — it just needs to be surfaced.</div></div><div class="wand-box">"Power BI and correct master data so I can manage proactively instead of reactively"</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">15</div><div><div class="prob-title">Service repair chain — fully manual from customer call to resolution</div><div class="prob-sub">Service — entire coordination runs through Outlook. Service Coordinator's Outlook:BC ratio is 9× — highest in company.</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-b">Customer experience risk</span><span class="badge b-n">Service · Indkøb · Finance · Teknik</span></div></div><div class="prob-r"><div class="prob-hrs">~6h/wk</div><div class="prob-hrs-lbl">coordination time</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Service repair chain: customer call → internal assessment → BC entry → supplier/workshop contact → RMA → return order → purchase order → wait → goods return → assessment → replacement → BC update → customer notification. Every step is manual. No status dashboard. Coordination runs through Outlook with calendar reminders. Same order numbers and task descriptions entered in both BC and calendar for every case.</div><div class="prob-sec">Solution</div><div class="sol-box"><div class="sol-title">BC service module with automated stage transitions and customer notifications</div><div class="sol-text">Single service case record spanning the full chain. Status updates at each stage. Automatic customer notification when status changes. Supplier contact templates populated with case data. BC-native follow-up triggers replace calendar reminders. Duplicate entry eliminated. Service Coordinator's 9× Outlook ratio drops significantly.</div></div><div class="wand-box">"A proper BC service module" · "Stop doing the same work step in multiple places" · "Full workflow automation from service order receipt to repair to resolution"</div></div></div>
+
+  <div class="cat-hdr"><div class="cat-tag">Category C</div><div class="cat-name">Warehouse — the invisible bottleneck</div><div class="cat-desc">Allan runs a warehouse of 100,000+ SKUs. His department was the most digitally disconnected in the entire scan — no signals to Finance, no automation anywhere in the shipping chain, three separate systems with no connection. Four specific problems with concrete solutions.</div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">16</div><div><div class="prob-title">Serial and lot number entry — written by hand, typed one by one, every shipment</div><div class="prob-sub">Lager — single biggest time consumer named by Allan. Up to 40 manual entries per product line per order.</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-n">Lager</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>~15h</strong>/wk</div><div class="prob-hrs-lbl">→ 12h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">For most outgoing orders, Allan writes serial and lot numbers on the pick list by hand, then types each one individually into BC. For a single product line with 40 pieces, that is 40 individual entries. Some items also require a unique suffix after each number. Insightful data confirms: 17h in Microsoft Edge (BC) over 16 days — nearly all of Allan's digital time is consumed by this kind of manual entry. The system captures the item number automatically, but every serial and lot number is manual entry regardless of quantity.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>~15h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>~780h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~245K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 80% automatable</div><div class="sol-box"><div class="sol-title">Mobile scan-to-BC serial/lot capture — photo or barcode scan, zero typing</div><div class="sol-text">Mobile app or tablet at the picking station: scan barcode or photograph the serial number label → AI reads it → populates the BC entry automatically for all units in the line → Allan confirms with one tap. For items with no scannable code, OCR (optical character recognition) reads the printed number from a photo. Eliminates the paper-first, type-second loop entirely. Benny suggested this approach unprompted during the interview.</div></div><div class="wand-box">"Serie nummer og lot nr — det bruger jeg meget tid på, det kan godt laves automatisk" · Serial/lot numbers — I spend a lot of time on this, it can definitely be automated.</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">17</div><div><div class="prob-title">Freight label printing depends on a colleague's computer that shuts down every 30 seconds</div><div class="prob-sub">Lager — every single shipment requires opening Stefan's computer, entering his code, printing, then repeating when it freezes</div><div class="prob-tags"><span class="badge b-r">Critical</span><span class="badge b-n">Lager</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>~3h</strong>/wk</div><div class="prob-hrs-lbl">→ fully recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Freight labels (from BarTender 2021) can only be printed from a colleague's computer. That computer shuts down after 30 seconds. Allan has to walk over, enter the colleague's login code, print the label, and repeat this for every shipment — every day. He estimated 2–3 minutes lost per shipment. At ~30 shipments per day that is 60–90 minutes per day of pure friction, just to print a label. BarTender 2021 appears in Allan's Insightful tracking as a regular daily application, confirming the frequency. Allan's manager is aware of the problem. Nothing has changed.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>~3h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>~156h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~49K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 100% fixable</div><div class="sol-box"><div class="sol-title">Install BarTender on Allan's own machine — zero development required</div><div class="sol-text">This is not an AI or automation problem. It is a configuration problem. BarTender 2021 needs to be installed on Allan's workstation and connected to the label printer. The dependency on Stefan's machine — and the 30-second shutdown cycle — disappears entirely. This should be resolved in one IT task before any other warehouse work begins. Included here because it was flagged as a daily blocker for 6 years.</div></div><div class="wand-box">"For at jeg kan udskrive labels til fragtmanden kræver det at min kollegas computer er tændt og den lukker ned konstant" · To print freight labels I need my colleague's computer on — and it shuts down constantly.</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">18</div><div><div class="prob-title">Iceland and international shipments — manual data assembly across 3 disconnected systems</div><div class="prob-sub">Lager — every non-EU shipment requires gathering 6 data points from separate BC screens, then working across BC, nShift, and MyDHL manually</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-n">Lager · Finance · Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>~5h</strong>/wk</div><div class="prob-hrs-lbl">→ 4h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">Every Iceland (and other non-EU) shipment requires: dimensions (height/width/length measured and entered manually), weight, tariff number (looked up individually per product across different BC screens), country of origin, and customer phone number — all scattered across separate screens that cannot be navigated quickly in BC. Then the proforma invoice must be requested from Finance, waited for, and uploaded separately to the freight agent (Leaman) and to DHL. When Finance staff are on holiday or in meetings, shipments are blocked for 2–3 days. Insightful confirms: MyDHL (23 min), nShift (26 min), SharePoint (17 min) all appear as regular tools — three separate external systems used daily.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>~5h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>~260h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~81K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 70% automatable</div><div class="sol-box"><div class="sol-title">Pre-populated international shipment checklist + automated proforma generation</div><div class="sol-text">When an Iceland (or non-EU) order is marked for shipping in BC, a pre-filled shipment form auto-populates: dimensions from product master data, tariff numbers from item records, country of origin from supplier data, customer phone from the contact record. Allan reviews, confirms, and submits. The proforma invoice generates automatically from the sales order and uploads to Leaman and DHL without Finance involvement. Finance is notified, not required. Eliminates the 2–3 day holiday-dependency blocker entirely.</div></div><div class="wand-box">"Alle disse oplysninger er ikke på samme side i systemet" · All of this information is not on the same screen in the system.</div></div></div>
+
+  <div class="prob"><div class="prob-top" onclick="t(this)"><div class="prob-n">19</div><div><div class="prob-title">Freight cost calculation — no system logic, manually calculated per shipment</div><div class="prob-sub">Lager — every outgoing order requires Allan to calculate and enter the freight price manually. The system has no rate logic at all.</div><div class="prob-tags"><span class="badge b-a">Major</span><span class="badge b-n">Lager · Finance · Salg DK</span></div></div><div class="prob-r"><div class="prob-hrs"><strong>~2h</strong>/wk</div><div class="prob-hrs-lbl">→ 1.5h recoverable</div><div class="prob-chev">▾</div></div></div>
+  <div class="prob-body"><div class="prob-sec">The problem</div><div class="prob-text">BC has no freight pricing logic. For every order, Allan manually calculates what the customer should pay for freight — based on weight, carrier, destination, and whether the customer pays freight at all. He then enters this manually into the sales order before booking. This requires checking the sales order, calculating the rate, and entering it correctly. Errors here mean customers are billed incorrectly. The information Allan needs (product weights) theoretically exists in BC as master data but is often missing or incorrect — which is itself a downstream consequence of the master data problem.</div><div class="money"><div class="money-cell"><div class="money-val"><strong>~2h</strong></div><div class="money-lbl">Lost per week</div></div><div class="money-cell"><div class="money-val"><strong>~104h</strong></div><div class="money-lbl">Lost per year</div></div><div class="money-cell"><div class="money-val"><strong>~33K DKK</strong></div><div class="money-lbl">Annual cost</div></div></div><div class="prob-sec">Solution — 60% automatable</div><div class="sol-box"><div class="sol-title">Freight rate engine in BC — automatic calculation based on weight, carrier, and customer agreement</div><div class="sol-text">BC extension: freight rate table configured per carrier (DHL, Leaman, etc.) with weight thresholds and destination zones. When Allan books a shipment, BC calculates the freight cost automatically and pre-fills the sales order. Allan confirms or overrides if something unusual. Eliminates manual calculation per shipment and reduces billing errors downstream. Requires accurate product weights in master data — a dependency on the master data cleanup that should happen as part of Problem #2.</div></div><div class="wand-box">"Systemet kender ikke prisen — det regner jeg ud manuelt hver gang" · The system doesn't know the price — I calculate it manually every time.</div></div></div>
+</section>
+
+<!-- ════════ INNOVATION AI ════════ -->
+<section id="s-innovation" class="section">
+  <div class="sec-eyebrow">04 — Innovation AI</div>
+  <h2 class="sec-title">What becomes <strong>possible</strong></h2>
+  <p class="sec-body">The 15 problems above fix what is broken. These nine opportunities go further — they are things Fagerberg does not do at all today. They become possible once the foundation is solid.</p>
+
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card" style="border-left:3px solid var(--blue)">
+      <div class="card-label">Operational AI — automates tasks</div>
+      <div style="font-size:12.5px;color:var(--t2);line-height:1.65">The 15 problems. Things the team already does manually and wants a machine to do instead.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--amb)">
+      <div class="card-label">Innovation AI — creates new capabilities</div>
+      <div style="font-size:12.5px;color:var(--t2);line-height:1.65">The 9 below. Things the team doesn't do at all today — because there was no time, the data wasn't surfaced, or the capability didn't exist.</div>
+    </div>
+  </div>
+
+  <div class="innov"><div class="innov-tag">Innovation 01 · Sales intelligence</div><div class="innov-title">Customer purchase pattern intelligence</div><div class="innov-body">A customer sends a vague inquiry. Instead of asking them to clarify, the system checks their purchase history and says: "Based on what this customer normally buys, here is what they probably need." The data is already in BC — years of order history per customer per product category. Nobody is querying it. A sales engineer with 340 accounts cannot keep all purchase patterns in memory. The system can cover all of them, all the time.</div><div class="innov-dept">Salg DK · Teknik</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 02 · Pricing</div><div class="innov-title">Segment-aware pricing intelligence</div><div class="innov-body">A district heating customer pays at a different rate than a farming customer for the same product. Currently margins are calculated manually per quote based on salesperson experience. The innovation: the system learns the pricing profile of each customer segment from historical data and suggests the right bracket automatically. Not cost-plus — segment-aware pricing that maximises margin within the range the customer will accept. This was raised unprompted in interviews.</div><div class="innov-dept">Salg DK · Teknik · Finance</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 03 · Revenue signals</div><div class="innov-title">Proactive upsell signals from order data</div><div class="innov-body">A customer keeps ordering small spare parts at increasing frequency. That pattern signals a failing machine — Fagerberg should reach out with a service or replacement offer before the customer goes elsewhere. Leadership described this concept as "Innovation AI" in their interview. The data is in BC. The insight is not being generated. This turns Fagerberg from a reactive order-taker into a proactive account manager — across all 340+ accounts, not just the ones a sales engineer personally remembers.</div><div class="innov-dept">Salg DK · Service · Teknik</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 04 · AI Agents — autonomous workflows</div><div class="innov-title">End-to-end AI agents that run complete workflows without human involvement</div><div class="innov-body">Rather than automating individual tasks, an AI agent handles an entire process end-to-end. Example: a quote request arrives, the agent checks BC for existing items, flags missing specs to the customer, queries the supplier portal for delivery dates, pulls the correct price, assembles the draft quote, and routes it to a human only for final approval. The human does one thing: approve or edit. No coordination, no chasing, no manual data entry. We have built agents like this for other clients — they typically reduce a 2-hour workflow to under 5 minutes of human time.</div><div class="innov-dept">Salg DK · Teknik · Indkøb</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 05 · Tender reading</div><div class="innov-title">Automated tender document reading — a new revenue channel</div><div class="innov-body">Customers send tenders of 170 pages. A sales engineer described not having time to go through them — so Fagerberg simply does not bid. A tool where a sales engineer drops in the PDF and asks "what do they need from us, what are the specs, what is the deadline?" and gets a structured answer in 30 seconds. Then decides in two minutes whether to bid. This opens a tender channel that currently generates zero revenue for Fagerberg.</div><div class="innov-dept">Salg DK · Teknik</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 06 · GEO — AI search visibility</div><div class="innov-title">Getting found in ChatGPT, Gemini, and Perplexity — not just Google</div><div class="innov-body">Search behaviour is shifting. Buyers are increasingly asking AI tools — ChatGPT, Gemini, Perplexity — "who supplies industrial valves in Denmark?" rather than typing into Google. Fagerberg currently has no visibility in AI-generated answers. GEO (Generative Engine Optimisation) is the emerging discipline of structuring content so AI models reference your company in their responses. Combined with traditional SEO, this covers how the next generation of buyers will find you. We have implemented this for clients in technical B2B sectors. It requires no agency — just structured content and the right technical setup.</div><div class="innov-dept">Marketing · Ledelse</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 07 · Marketing automation — replace the agency</div><div class="innov-title">AI-powered content and campaign engine — run marketing in-house without external help</div><div class="innov-body">Fagerberg currently has one person in marketing. An AI content engine connected to the product library could generate technical product descriptions, email campaigns, LinkedIn posts, and SEO content automatically — triggered by new product arrivals, seasonal campaigns, or customer segment lists. For the Lyma project we built a similar content automation pipeline. The output quality is at agency level. The cost is a fraction. This gives a one-person marketing team the output capacity of a full department — without an agency relationship or monthly retainer.</div><div class="innov-dept">Marketing</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 08 · Competitive intelligence</div><div class="innov-title">Automated weekly market brief — zero additional work</div><div class="innov-body">An AI agent monitors competitor websites, supplier price changes, new product launches, and industry news, and sends a weekly brief to the sales and leadership teams. One sales engineer described: "I don't have time to look at the entire internet." With this, they don't have to. The brief lands in the inbox on Monday morning. The team gets market intelligence they currently have zero systematic access to — and makes better commercial decisions as a result.</div><div class="innov-dept">Marketing · Salg DK · Ledelse</div></div>
+
+  <div class="innov"><div class="innov-tag">Innovation 09 · Product recommendation engine</div><div class="innov-title">Application-based recommendation — the right product for any application, instantly</div><div class="innov-body">A customer describes their application — temperature, pressure, medium, pipe size, industry. Currently this requires one of two or three highly experienced team members to answer, and only works during office hours. A recommendation engine trained on historical quotes, BOMs, and product specifications means any team member — including new starters and the Iceland team — can answer this question confidently. The knowledge that takes 2 years of apprenticeship to acquire becomes available on day one.</div><div class="innov-dept">Teknik · Salg DK · Salg Island</div></div>
+</section>
+
+
+<!-- ════════ VOTE ════════ -->
+<section id="s-vote" class="section">
+  <div class="sec-eyebrow">05 — Prioritisation</div>
+  <h2 class="sec-title">Score the <strong>solutions</strong></h2>
+  <p class="sec-body">Give each solution a score from 0 to 10. How important is this to you, right now? The ranking updates automatically as you score.</p>
+
+  <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center;flex-wrap:wrap">
+    <button onclick="showRanking()" style="background:var(--blue);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer">Show ranking</button>
+    <button onclick="rstScores()" style="background:var(--s1);color:var(--t2);border:1px solid var(--br);padding:10px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer">Reset all</button>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--b2);text-transform:uppercase;letter-spacing:.06em">0 = not a priority · 10 = must do this first</span>
+  </div>
+
+  <div id="vlist"></div>
+
+  <div id="res-sec" style="display:none;margin-top:28px">
+    <div class="divider"></div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:28px;font-weight:400;letter-spacing:-.01em;color:var(--tx);margin-bottom:6px;font-style:italic">Your ranked priorities</h3>
+    <p style="font-size:12.5px;color:var(--t3);margin-bottom:20px">Sorted by score, highest first. Only scored solutions shown.</p>
+    <div id="res"></div>
+  </div>
+</section>
+
+<script>
+function nav(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(n => n.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+  const tabs = ['cover','agenda','overview','depts','problems','innovation','vote'];
+  const idx = tabs.indexOf(id);
+  document.getElementById('progress-fill').style.width = ((idx+1)/tabs.length*100)+'%';
+}
+
+// On load, show cover
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.section').forEach(s => { if(!s.classList.contains('active')) s.style.display='none'; });
+});
+
+function t(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.prob-chev');
+  const open = body.classList.toggle('open');
+  if (chev) chev.classList.toggle('open', open);
+}
+
+const sols = [
+  {id:1,t:'BC performance fix',c:'A',h:'80h/wk recovered',s:'~1.3M DKK/yr'},
+  {id:2,t:'AI-assisted item number creation',c:'A',h:'15h/wk recovered',s:'~343K DKK/yr'},
+  {id:3,t:'Order confirmation matching automation',c:'A',h:'10h/wk recovered',s:'~204K DKK/yr'},
+  {id:4,t:'Invoice processing + goods arrival trigger',c:'A',h:'12h/wk recovered',s:'~327K DKK/yr'},
+  {id:5,t:'Price list fuzzy matching automation',c:'A',h:'~405h/yr recovered',s:'~170K DKK/yr'},
+  {id:6,t:'End-to-end automated quotation pipeline',c:'B',h:'Revenue impact',s:'Lost deals recovered'},
+  {id:7,t:'Internal knowledge base (Fagerberg AI)',c:'B',h:'Succession protection',s:'Existential risk mitigated'},
+  {id:8,t:'Unified return case handler',c:'B',h:'5h/wk recovered',s:'~131K DKK/yr'},
+  {id:9,t:'Automated quote follow-up',c:'B',h:'4h/wk + win rate uplift',s:'Revenue upside'},
+  {id:10,t:'BOM exact-match + compatibility engine',c:'B',h:'Weekly assembly failures eliminated',s:'Delivery quality'},
+  {id:11,t:'Supplier document version monitoring',c:'B',h:'~2h/wk',s:'Compliance risk removed'},
+  {id:12,t:'Mobile CRM + voice-to-note for sales',c:'B',h:'4h/wk data entry removed',s:'More time with customers'},
+  {id:13,t:'BC / ActiveCampaign integration + attribution',c:'B',h:'Campaign ROI visible',s:'Marketing measurable'},
+  {id:14,t:'Supplier performance dashboard',c:'B',h:'Commercial leverage',s:'Negotiation data'},
+  {id:15,t:'BC service module + repair chain automation',c:'B',h:'~5h/wk coordination',s:'Customer experience'},
+  {id:16,t:'Serial/lot number scan-to-BC automation',c:'C',h:'~12h/wk recovered',s:'~245K DKK/yr'},
+  {id:17,t:'Freight label printing — fix BarTender on Allan\'s machine',c:'C',h:'~3h/wk recovered',s:'~49K DKK/yr'},
+  {id:18,t:'International shipment pre-population + auto proforma',c:'C',h:'~4h/wk recovered',s:'~81K DKK/yr'},
+  {id:19,t:'Freight cost calculation engine in BC',c:'C',h:'~1.5h/wk recovered',s:'~33K DKK/yr'},
+  {id:20,t:'Customer purchase pattern intelligence',c:'I',h:'Proactive sales',s:'New revenue channel'},
+  {id:21,t:'Segment-aware pricing intelligence',c:'I',h:'Margin optimisation',s:'Pricing intelligence'},
+  {id:22,t:'Proactive upsell signals from order data',c:'I',h:'Account growth',s:'ERP as revenue engine'},
+  {id:23,t:'End-to-end AI agents (autonomous workflows)',c:'I',h:'Workflow elimination',s:'Human time = approval only'},
+  {id:24,t:'Automated tender document reading',c:'I',h:'New revenue channel',s:'Currently not bidding'},
+  {id:25,t:'GEO — AI search visibility (ChatGPT, Gemini)',c:'I',h:'Next-gen discoverability',s:'No agency required'},
+  {id:26,t:'AI-powered marketing content engine',c:'I',h:'Full marketing in-house',s:'Replace agency spend'},
+  {id:27,t:'Automated weekly competitive intelligence brief',c:'I',h:'Market advantage',s:'Zero additional work'},
+  {id:28,t:'Application-based product recommendation engine',c:'I',h:'Day-one sales enablement',s:'Knowledge transfer solved'},
+];
+
+function renderVote() {
+  const list = document.getElementById('vlist');
+  list.innerHTML = '';
+  const labels = {A:'A — Fix the foundation', B:'B — Connect the company', C:'C — Warehouse', I:'D — Innovation AI'};
+  let lc = '';
+  sols.forEach(s => {
+    if (s.c !== lc) {
+      list.innerHTML += `<div class="vote-cat-hdr">${labels[s.c]}</div>`;
+      lc = s.c;
+    }
+    list.innerHTML += `
+      <div class="vote-card" id="vc-${s.id}">
+        <div class="vote-n">${s.id}</div>
+        <div style="flex:1">
+          <div class="vote-title">${s.t}</div>
+          <div class="vote-sub">${s.h} · ${s.s}</div>
+        </div>
+        <div class="vote-wrap">
+          <div style="display:flex;gap:4px;align-items:center;margin-bottom:4px">
+            ${[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<button onclick="setScore(${s.id},${v})" id="sb-${s.id}-${v}" style="width:22px;height:22px;border-radius:4px;border:1px solid var(--br);background:var(--s1);font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);cursor:pointer;transition:all .15s;flex-shrink:0" title="${v}">${v}</button>`).join('')}
+          </div>
+          <div class="vote-input-lbl" style="text-align:center">0 = skip · 10 = top priority</div>
+        </div>
+      </div>`;
+  });
+}
+
+function setScore(id, val) {
+  // Update button visuals
+  for(let v=0;v<=10;v++){
+    const btn = document.getElementById(`sb-${id}-${v}`);
+    if(!btn) continue;
+    if(v <= val && val > 0){
+      const intensity = v === val ? 1 : 0.4 + (v/val)*0.5;
+      btn.style.background = `rgba(64,117,193,${intensity})`;
+      btn.style.color = '#fff';
+      btn.style.borderColor = 'var(--blue)';
+    } else {
+      btn.style.background = 'var(--s1)';
+      btn.style.color = 'var(--t3)';
+      btn.style.borderColor = 'var(--br)';
+    }
+  }
+  // Store score
+  const card = document.getElementById(`vc-${id}`);
+  if(card) card.dataset.score = val;
+}
+
+function showRanking() {
+  const ranked = sols.map(s => {
+    const card = document.getElementById(`vc-${s.id}`);
+    const score = card ? parseInt(card.dataset.score||0)||0 : 0;
+    return {...s, score};
+  }).filter(s => s.score > 0).sort((a,b) => b.score - a.score);
+
+  if(ranked.length === 0){
+    alert('Score at least one solution first.');
+    return;
+  }
+
+  const res = document.getElementById('res');
+  res.innerHTML = '';
+  ranked.forEach((s,i) => {
+    const scoreColor = s.score >= 8 ? 'var(--red)' : s.score >= 5 ? 'var(--amb)' : 'var(--blue)';
+    res.innerHTML += `
+      <div class="result-row">
+        <div class="result-n" style="color:${scoreColor}">#${i+1}</div>
+        <div style="flex:1"><div class="result-title">${s.t}</div><div class="result-sub">${s.h} · ${s.s}</div></div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;font-style:italic;color:${scoreColor};min-width:40px;text-align:right">${s.score}</div>
+        <div style="width:80px;height:4px;background:var(--s2);border-radius:2px;overflow:hidden;margin-left:12px"><div style="width:${s.score*10}%;height:100%;background:${scoreColor};border-radius:2px"></div></div>
+      </div>`;
+  });
+  document.getElementById('res-sec').style.display = 'block';
+  document.getElementById('res-sec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function rstScores(){
+  sols.forEach(s=>{
+    for(let v=0;v<=10;v++){const b=document.getElementById(`sb-${s.id}-${v}`);if(b){b.style.background='var(--s1)';b.style.color='var(--t3)';b.style.borderColor='var(--br)';}}
+    const c=document.getElementById(`vc-${s.id}`);if(c) c.dataset.score=0;
+  });
+  document.getElementById('res-sec').style.display='none';
+}
+
+renderVote();
+</script>
+</body>
+</html>
